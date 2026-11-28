@@ -1,0 +1,58 @@
+{
+  "status": "success",
+  "model": "LogisticRegression(multi_class='multinomial')",
+  "test_sample_size": 60,
+  "train_sample_size": 240,
+  "fictional_notice": "100% synthetic learning data. Not for real student decisions.",
+  "confusion_matrix": [
+    {
+      "actual": "Dropout",
+      "predDropout": 7,
+      "predEnrolled": 5,
+      "predGraduate": 0,
+      "total": 12
+    },
+    {
+      "actual": "Enrolled",
+      "predDropout": 4,
+      "predEnrolled": 31,
+      "predGraduate": 1,
+      "total": 36
+    },
+    {
+      "actual": "Graduate",
+      "predDropout": 0,
+      "predEnrolled": 1,
+      "predGraduate": 11,
+      "total": 12
+    }
+  ],
+  "metrics": {
+    "dropout": {
+      "precision": 0.636,
+      "recall": 0.583,
+      "f1": 0.609,
+      "support": 12
+    },
+    "enrolled": {
+      "precision": 0.838,
+      "recall": 0.861,
+      "f1": 0.849,
+      "support": 36
+    },
+    "graduate": {
+      "precision": 0.917,
+      "recall": 0.917,
+      "f1": 0.917,
+      "support": 12
+    },
+    "overall": {
+      "accuracy": 0.817,
+      "macroF1": 0.792,
+      "weightedF1": 0.815,
+      "total": 60
+    }
+  },
+  "missed_cases": 5,
+  "false_alarms": 4
+}
