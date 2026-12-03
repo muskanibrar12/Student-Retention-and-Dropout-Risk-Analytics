@@ -25,3 +25,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# generated agent rules and python artifacts
+AGENTS.md
+__pycache__/
+*.pyc
+eda_charts/
