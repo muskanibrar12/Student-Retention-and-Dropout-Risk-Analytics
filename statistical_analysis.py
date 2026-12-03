@@ -79,6 +79,7 @@ def run_statistical_analysis(csv_file="student_retention_synthetic.csv"):
     print("     differences are highly unlikely to be due to random chance alone.\n")
 
     # 3. Calculations
+    # Partition total variance into between-group and within-group sums of squares
     n_groups = len(groups)
     total_n = len(df)
     df_between = n_groups - 1
@@ -87,6 +88,7 @@ def run_statistical_analysis(csv_file="student_retention_synthetic.csv"):
     ss_between = sum(len(g) * ((g.mean() - grand_mean) ** 2) for g in groups.values())
     ss_within = sum(sum((x - g.mean()) ** 2 for x in g) for g in groups.values())
 
+    # Mean squares normalize each sum of squares by its degrees of freedom
     ms_between = ss_between / df_between
     ms_within = ss_within / df_within
     f_stat = ms_between / ms_within

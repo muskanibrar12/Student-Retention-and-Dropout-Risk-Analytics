@@ -213,6 +213,9 @@ def train_and_evaluate_model(csv_file="student_retention_synthetic.csv", random_
                 "total": int(report["macro avg"]["support"]),
             },
         },
+        # Indices align with classes = ["Dropout", "Enrolled", "Graduate"]:
+        # missed_cases = actual Dropout predicted as Enrolled/Graduate (FN)
+        # false_alarms = actual Enrolled/Graduate predicted as Dropout (FP)
         "missed_cases": int(cm[0, 1] + cm[0, 2]),
         "false_alarms": int(cm[1, 0] + cm[2, 0]),
     }
